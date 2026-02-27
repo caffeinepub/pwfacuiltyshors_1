@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Root app component that wraps the entire application with CartProvider and renders Navigation, Hero, all content sections (Products, Notes, Batches, Cart), Footer, and the Sonner Toaster.",
+  "frontend/src/context/CartContext.tsx": "Global cart state context providing addToCart, removeFromCart, clearCart, calculateTotal, and isInCart actions with CartItem type definitions.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching all products, notes, and batches from the backend, plus a usePurchaseItem mutation hook for recording purchases.",
+  "frontend/src/components/Navigation.tsx": "Sticky top navigation bar with logo, desktop nav links, mobile hamburger menu, and a cart icon badge showing item count.",
+  "frontend/src/components/Hero.tsx": "Full-width hero section with background image overlay, animated badge, headline with amber highlight, CTA buttons, and stats row.",
+  "frontend/src/components/ProductCard.tsx": "Card component displaying a product's image, category badge, name, description, price, and Add to Cart button with in-cart state.",
+  "frontend/src/components/ProductsSection.tsx": "Products section that fetches and renders a responsive grid of ProductCards with loading skeletons and empty/error states.",
+  "frontend/src/components/NoteCard.tsx": "Card component displaying a note's visual, subject badge, title, price, and Buy Now button that adds to cart and scrolls to cart section.",
+  "frontend/src/components/NotesSection.tsx": "Paid Notes section that fetches and renders a responsive grid of NoteCards with loading skeletons and empty/error states.",
+  "frontend/src/components/BatchCard.tsx": "Card component displaying a batch's thumbnail, title, description, instructor, duration, price, and Enroll Now button with in-cart state.",
+  "frontend/src/components/BatchesSection.tsx": "Paid Batches section that fetches and renders a responsive grid of BatchCards with loading skeletons and empty/error states.",
+  "frontend/src/components/CartSection.tsx": "Shopping cart section showing all cart items with type icons, prices, remove buttons, total calculation, and Confirm Purchase button with backend integration.",
+  "frontend/src/components/SectionHeader.tsx": "Reusable section header component with icon badge, two-tone title, and subtitle for consistent section styling across the page.",
+  "frontend/src/components/Footer.tsx": "Full footer with brand info, contact details, three link columns (Company, Resources, Support), copyright, and caffeine.ai attribution.",
+  "frontend/src/index.css": "Global styles with OKLCH color system for deep navy/amber palette, Plus Jakarta Sans font import, smooth scroll, and utility classes for brand colors and shadows.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Plus Jakarta Sans font family, navy and amber brand color tokens, custom box shadows (card-hover, amber-glow, nav), and all standard shadcn tokens."
+}

@@ -1,0 +1,233 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "PWFacultyShorts Educational Website - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build responsive homepage with sticky navigation bar containing links to Home, Products, Paid Notes, Paid Batches, and Purchase/Cart",
+      "acceptanceCriteria": [
+        "Navigation bar is visible and sticky on scroll",
+        "All nav links smoothly scroll or route to their respective sections",
+        "Navigation is fully responsive on mobile with a hamburger menu"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create a sticky navigation component with links to Home, Products, Paid Notes, Paid Batches, and Cart. Include mobile hamburger menu toggle using shadcn/ui Sheet or Menu components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the Navigation component at the top of the app layout, above all homepage sections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create Hero section with headline, subtitle, and CTA button directing to courses/batches",
+      "acceptanceCriteria": [
+        "Hero section displays headline, subtitle, and CTA button",
+        "CTA button scrolls to or navigates to the Paid Batches section"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Hero.tsx",
+          "operation": "create",
+          "description": "Create Hero component with headline, subtitle, and CTA button. Render the generated hero background image from frontend/public/assets/generated/hero-bg.dim_1440x600.png as the section background. The CTA button should scroll to the Paid Batches section using smooth scroll behavior."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the Hero component immediately after the Navigation component in the homepage layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build Products section displaying all products in responsive card grid with Add to Cart functionality",
+      "acceptanceCriteria": [
+        "Products are loaded from the backend via React Query",
+        "Cards display image, name, description, and price",
+        "'Add to Cart' button adds the item to a local cart state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to fetch all products using backend.getAllProducts(). Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable ProductCard component that displays product image, name, description, price, and an Add to Cart button. Use shadcn/ui Card component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProductsSection.tsx",
+          "operation": "create",
+          "description": "Create ProductsSection component that uses useProducts hook to fetch and display products in a responsive grid. Map each product to a ProductCard and pass addToCart handler from cart context."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the ProductsSection component in the homepage layout after the Hero section."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Paid Notes section displaying all paid notes in responsive card grid with Buy Now functionality",
+      "acceptanceCriteria": [
+        "Paid notes are loaded from the backend via React Query",
+        "Cards show title, subject, and price",
+        "'Buy Now' button triggers the purchase flow for that note"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useNotes.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to fetch all paid notes using backend.getAllNotes(). Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/components/NoteCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable NoteCard component that displays note title, subject, price, preview icon, and a Buy Now button. Use shadcn/ui Card component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/NotesSection.tsx",
+          "operation": "create",
+          "description": "Create NotesSection component that uses useNotes hook to fetch and display paid notes in a responsive grid. Map each note to a NoteCard and pass purchase handler from cart context."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the NotesSection component in the homepage layout after the ProductsSection."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Paid Batches section displaying all paid batches in responsive card grid with Enroll Now functionality",
+      "acceptanceCriteria": [
+        "Paid batches are loaded from the backend via React Query",
+        "Cards display thumbnail, title, instructor, duration, and price",
+        "'Enroll Now' button triggers the purchase/enrollment flow"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useBatches.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to fetch all paid batches using backend.getAllBatches(). Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/components/BatchCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable BatchCard component that displays batch thumbnail, title, instructor name, duration, price, and an Enroll Now button. Use shadcn/ui Card component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/BatchesSection.tsx",
+          "operation": "create",
+          "description": "Create BatchesSection component that uses useBatches hook to fetch and display paid batches in a responsive grid. Map each batch to a BatchCard and pass enrollment handler from cart context. Add an id attribute to enable smooth scrolling from the Hero CTA."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the BatchesSection component in the homepage layout after the NotesSection."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Purchase/Cart section showing all cart items, total price, and Confirm Purchase functionality",
+      "acceptanceCriteria": [
+        "Cart lists all added items with name, type, and price",
+        "Total price is calculated and displayed",
+        "'Confirm Purchase' calls the backend to record each purchase and empties the cart on success"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/context/CartContext.tsx",
+          "operation": "create",
+          "description": "Create CartContext to manage global cart state with actions: addToCart, removeFromCart, clearCart, and calculateTotal. Store items with their id, name, type (product/note/batch), and price."
+        },
+        {
+          "path": "frontend/src/hooks/usePurchase.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to purchase items using backend.purchaseItem(). Accept userId, itemId, itemType, and amount as parameters."
+        },
+        {
+          "path": "frontend/src/components/CartSection.tsx",
+          "operation": "create",
+          "description": "Create CartSection component that consumes CartContext to display all cart items in a list with name, type, and price. Calculate and display total price. Include a Confirm Purchase button that uses usePurchase hook to record purchases in the backend and clears the cart on success. Use shadcn/ui components for layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the entire app with CartContext provider and import and render the CartSection component in the homepage layout after the BatchesSection."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply cohesive visual theme with deep navy and orange/amber color palette, modern typography, card shadows, and smooth hover animations",
+      "acceptanceCriteria": [
+        "Consistent color palette (deep navy + orange/amber) applied site-wide",
+        "Cards have drop shadows and smooth hover scale/shadow transitions",
+        "Typography is clean and readable with clear hierarchy"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme to define custom colors for deep navy (as primary) and vibrant orange/amber (as accent). Add custom transition durations for smooth hover effects."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply global typography styles using modern sans-serif font stack. Define CSS custom properties for deep navy and orange/amber colors. Add base styles for smooth transitions on interactive elements and card hover effects (scale, shadow)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add Footer section with site name, tagline, and placeholder links",
+      "acceptanceCriteria": [
+        "Footer is displayed at the bottom of the page",
+        "Footer contains site name, tagline, and navigation links"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "create",
+          "description": "Create Footer component displaying the site name 'PW Faculty Shorts', a short tagline, and placeholder links for About, Contact, and Privacy Policy."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the Footer component at the bottom of the homepage layout after all sections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Use generated hero background and logo images as static assets in Hero section and navigation bar",
+      "acceptanceCriteria": [
+        "Hero section renders hero-bg.dim_1440x600.png as its background",
+        "Navigation bar renders pw-faculty-logo.dim_200x60.png as the site logo"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Hero.tsx",
+          "operation": "modify",
+          "description": "Update Hero component to render frontend/public/assets/generated/hero-bg.dim_1440x600.png as the background image using an img tag or CSS background-image."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "modify",
+          "description": "Update Navigation component to render frontend/public/assets/generated/pw-faculty-logo.dim_200x60.png as the site logo in the navigation bar using an img tag."
+        }
+      ]
+    }
+  ]
+}

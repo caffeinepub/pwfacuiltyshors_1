@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Building a PWFacuiltyShors website with sections including Products, Paid Notes, Paid Batches, Purchase, and more — a fully attractive, modern PWA-style site.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Wide cinematic hero banner with abstract flowing light streaks in deep navy blue and vibrant orange tones, educational and energetic atmosphere (hero-bg.dim_1440x600.png)\n- Horizontal wordmark logo with bold stylized text and a small graduation cap icon in orange and white on transparent background (pw-faculty-logo.dim_200x60.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-responsive-multi-section-homepage-with-a-sticky-navigation-bar-containing-links-to-home-products-paid-notes-paid-batches-and-a-purchase-cart-section",
+      "title": "Build a responsive multi-section homepage with a sticky navigation bar containing links to: Home, Products, Paid Notes, Paid Batches, and a Purchase/Cart section.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-hero-section-at-the-top-of-the-homepage-with-a-bold-headline-subtitle-and-a-prominent-call-to-action-button-directing-users-to-browse-courses-batches",
+      "title": "Create a Hero section at the top of the homepage with a bold headline, subtitle, and a prominent call-to-action button directing users to browse courses/batches.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-products-section-that-fetches-and-displays-all-products-from-the-backend-in-a-responsive-card-grid-each-card-shows-product-image-name-description-price-and-an-add-to-cart-button",
+      "title": "Build a Products section that fetches and displays all products from the backend in a responsive card grid. Each card shows product image, name, description, price, and an 'Add to Cart' button.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-paid-notes-section-that-fetches-and-displays-all-paid-notes-from-the-backend-in-a-responsive-card-grid-each-card-shows-title-subject-price-a-preview-icon-and-a-buy-now-button",
+      "title": "Build a Paid Notes section that fetches and displays all paid notes from the backend in a responsive card grid. Each card shows title, subject, price, a preview icon, and a 'Buy Now' button.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-paid-batches-section-that-fetches-and-displays-all-paid-batches-from-the-backend-in-a-responsive-card-grid-each-card-shows-thumbnail-title-instructor-name-duration-price-and-an-enroll-now-button",
+      "title": "Build a Paid Batches section that fetches and displays all paid batches from the backend in a responsive card grid. Each card shows thumbnail, title, instructor name, duration, price, and an 'Enroll Now' button.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-purchase-cart-section-that-shows-all-items-added-to-the-cart-products-notes-batches-displays-a-total-price-and-has-a-confirm-purchase-button-that-records-the-purchase-in-the-backend-and-clears-the-cart",
+      "title": "Build a Purchase/Cart section that shows all items added to the cart (products, notes, batches), displays a total price, and has a 'Confirm Purchase' button that records the purchase in the backend and clears the cart.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-visual-theme-across-the-entire-site-use-a-deep-navy-and-vibrant-orange-amber-color-palette-modern-sans-serif-typography-card-shadows-gradient-accents-and-smooth-hover-animations-the-design-should-feel-like-a-premium-edtech-platform",
+      "title": "Apply a cohesive visual theme across the entire site: use a deep navy and vibrant orange/amber color palette, modern sans-serif typography, card shadows, gradient accents, and smooth hover animations. The design should feel like a premium edtech platform.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-footer-section-with-the-site-name-short-tagline-and-placeholder-links-for-about-contact-and-privacy-policy",
+      "title": "Add a Footer section with the site name, short tagline, and placeholder links for About, Contact, and Privacy Policy.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-the-generated-hero-background-image-hero-bg-dim-1440x600-png-and-logo-pw-faculty-logo-dim-200x60-png-as-static-assets-served-from-frontend-public-assets-generated-and-render-them-in-the-hero-section-and-navigation-bar-respectively",
+      "title": "Use the generated hero background image (hero-bg.dim_1440x600.png) and logo (pw-faculty-logo.dim_200x60.png) as static assets served from frontend/public/assets/generated and render them in the Hero section and navigation bar respectively.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Products section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Paid Notes section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Paid Batches section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Purchase section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Create a backend actor with data models and CRUD operations for: Products (id, name, description, price, imageUrl, category), Paid Notes (id, title, subject, price, previewUrl, isPurchased), Paid Batches (id, title, description, price, duration, instructor, thumbnail, isPurchased), and Purchases (id, userId, itemId, itemType, purchasedAt, amount).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "PWFacuiltyShors",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

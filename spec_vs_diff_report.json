@@ -1,0 +1,67 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-27T07:09:12.786Z",
+  "summary": "The diff implements most requirements well. The backend (REQ-1) has all data models and CRUD operations. Frontend sections for navigation (REQ-2), hero (REQ-3), products (REQ-4), paid notes (REQ-5), paid batches (REQ-6), cart/purchase (REQ-7), visual theme (REQ-8), footer (REQ-9), and static assets (REQ-10) are all present. One minor gap: the backend is missing explicit remove functions for products, notes, and batches. The cart confirm purchase requires Internet Identity which is listed as a non-goal.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Backend exposes update functions to add/remove items and record purchases",
+      "reason": "The backend has addProduct, addNote, addBatch, and purchaseItem, but no removeProduct, removeNote, or removeBatch functions are visible in the diff. The AC explicitly requires remove functions.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Cart confirm purchase requires Internet Identity login and blocks purchase with an error if no identity is present",
+      "reason": "The build request explicitly lists User authentication via Internet Identity as a non-goal, yet CartSection blocks purchases unless an authenticated Internet Identity is available.",
+      "evidence": [
+        "frontend/src/components/CartSection.tsx"
+      ]
+    },
+    {
+      "description": "Additional footer contact details (email, phone, address) and extra link categories including Company, Careers, Blog, FAQ, Terms of Service, and Free Resources",
+      "reason": "The build request only requested placeholder links for About, Contact, and Privacy Policy. The footer includes multiple extra categories and contact information not requested.",
+      "evidence": [
+        "frontend/src/components/Footer.tsx"
+      ]
+    },
+    {
+      "description": "Hero section includes a statistics row showing 200+ Courses, 50K+ Students, 30+ Instructors, and a secondary Browse Products CTA button",
+      "reason": "REQ-3 only specifies a bold headline, subtitle, and a single prominent CTA button directing to batches. The stats row and secondary CTA were not requested.",
+      "evidence": [
+        "frontend/src/components/Hero.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BatchCard.tsx",
+    "frontend/src/components/BatchesSection.tsx",
+    "frontend/src/components/CartSection.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Hero.tsx",
+    "frontend/src/components/Navigation.tsx",
+    "frontend/src/components/NoteCard.tsx",
+    "frontend/src/components/NotesSection.tsx",
+    "frontend/src/components/ProductCard.tsx",
+    "frontend/src/components/ProductsSection.tsx",
+    "frontend/src/components/SectionHeader.tsx",
+    "frontend/src/context/CartContext.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

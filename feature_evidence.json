@@ -1,0 +1,180 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-responsive-multi-section-homepage-with-a-sticky-navigation-bar-containing-links-to-home-products-paid-notes-paid-batches-and-a-purchase-cart-section",
+      "featureTitle": "Build a responsive multi-section homepage with a sticky navigation bar containing links to: Home, Products, Paid Notes, Paid Batches, and a Purchase/Cart section.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Navigation.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-hero-section-at-the-top-of-the-homepage-with-a-bold-headline-subtitle-and-a-prominent-call-to-action-button-directing-users-to-browse-courses-batches",
+      "featureTitle": "Create a Hero section at the top of the homepage with a bold headline, subtitle, and a prominent call-to-action button directing users to browse courses/batches.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Hero.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-products-section-that-fetches-and-displays-all-products-from-the-backend-in-a-responsive-card-grid-each-card-shows-product-image-name-description-price-and-an-add-to-cart-button",
+      "featureTitle": "Build a Products section that fetches and displays all products from the backend in a responsive card grid. Each card shows product image, name, description, price, and an 'Add to Cart' button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/components/ProductsSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-paid-notes-section-that-fetches-and-displays-all-paid-notes-from-the-backend-in-a-responsive-card-grid-each-card-shows-title-subject-price-a-preview-icon-and-a-buy-now-button",
+      "featureTitle": "Build a Paid Notes section that fetches and displays all paid notes from the backend in a responsive card grid. Each card shows title, subject, price, a preview icon, and a 'Buy Now' button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/NoteCard.tsx",
+        "frontend/src/components/NotesSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-paid-batches-section-that-fetches-and-displays-all-paid-batches-from-the-backend-in-a-responsive-card-grid-each-card-shows-thumbnail-title-instructor-name-duration-price-and-an-enroll-now-button",
+      "featureTitle": "Build a Paid Batches section that fetches and displays all paid batches from the backend in a responsive card grid. Each card shows thumbnail, title, instructor name, duration, price, and an 'Enroll Now' button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BatchCard.tsx",
+        "frontend/src/components/BatchesSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-purchase-cart-section-that-shows-all-items-added-to-the-cart-products-notes-batches-displays-a-total-price-and-has-a-confirm-purchase-button-that-records-the-purchase-in-the-backend-and-clears-the-cart",
+      "featureTitle": "Build a Purchase/Cart section that shows all items added to the cart (products, notes, batches), displays a total price, and has a 'Confirm Purchase' button that records the purchase in the backend and clears the cart.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CartSection.tsx",
+        "frontend/src/context/CartContext.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-visual-theme-across-the-entire-site-use-a-deep-navy-and-vibrant-orange-amber-color-palette-modern-sans-serif-typography-card-shadows-gradient-accents-and-smooth-hover-animations-the-design-should-feel-like-a-premium-edtech-platform",
+      "featureTitle": "Apply a cohesive visual theme across the entire site: use a deep navy and vibrant orange/amber color palette, modern sans-serif typography, card shadows, gradient accents, and smooth hover animations. The design should feel like a premium edtech platform.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-footer-section-with-the-site-name-short-tagline-and-placeholder-links-for-about-contact-and-privacy-policy",
+      "featureTitle": "Add a Footer section with the site name, short tagline, and placeholder links for About, Contact, and Privacy Policy.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Footer.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-the-generated-hero-background-image-hero-bg-dim-1440x600-png-and-logo-pw-faculty-logo-dim-200x60-png-as-static-assets-served-from-frontend-public-assets-generated-and-render-them-in-the-hero-section-and-navigation-bar-respectively",
+      "featureTitle": "Use the generated hero background image (hero-bg.dim_1440x600.png) and logo (pw-faculty-logo.dim_200x60.png) as static assets served from frontend/public/assets/generated and render them in the Hero section and navigation bar respectively.",
+      "files": [
+        "frontend/src/components/Hero.tsx",
+        "frontend/src/components/Navigation.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

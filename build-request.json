@@ -1,0 +1,173 @@
+{
+  "kind": "build_request",
+  "title": "PWFacultyShorts Educational Website",
+  "projectName": "PW Faculty Shorts",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend actor with data models and CRUD operations for: Products (id, name, description, price, imageUrl, category), Paid Notes (id, title, subject, price, previewUrl, isPurchased), Paid Batches (id, title, description, price, duration, instructor, thumbnail, isPurchased), and Purchases (id, userId, itemId, itemType, purchasedAt, amount).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query functions to list all products, paid notes, and paid batches",
+        "Backend exposes update functions to add/remove items and record purchases",
+        "Purchase records link a user to an item by itemId and itemType"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a responsive multi-section homepage with a sticky navigation bar containing links to: Home, Products, Paid Notes, Paid Batches, and a Purchase/Cart section.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigation bar is visible and sticky on scroll",
+        "All nav links smoothly scroll or route to their respective sections",
+        "Navigation is fully responsive on mobile with a hamburger menu"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a Hero section at the top of the homepage with a bold headline, subtitle, and a prominent call-to-action button directing users to browse courses/batches.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section displays headline, subtitle, and CTA button",
+        "CTA button scrolls to or navigates to the Paid Batches section"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a Products section that fetches and displays all products from the backend in a responsive card grid. Each card shows product image, name, description, price, and an 'Add to Cart' button.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Products are loaded from the backend via React Query",
+        "Cards display image, name, description, and price",
+        "'Add to Cart' button adds the item to a local cart state"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a Paid Notes section that fetches and displays all paid notes from the backend in a responsive card grid. Each card shows title, subject, price, a preview icon, and a 'Buy Now' button.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Paid notes are loaded from the backend via React Query",
+        "Cards show title, subject, and price",
+        "'Buy Now' button triggers the purchase flow for that note"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a Paid Batches section that fetches and displays all paid batches from the backend in a responsive card grid. Each card shows thumbnail, title, instructor name, duration, price, and an 'Enroll Now' button.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Paid batches are loaded from the backend via React Query",
+        "Cards display thumbnail, title, instructor, duration, and price",
+        "'Enroll Now' button triggers the purchase/enrollment flow"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build a Purchase/Cart section that shows all items added to the cart (products, notes, batches), displays a total price, and has a 'Confirm Purchase' button that records the purchase in the backend and clears the cart.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cart lists all added items with name, type, and price",
+        "Total price is calculated and displayed",
+        "'Confirm Purchase' calls the backend to record each purchase and empties the cart on success"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Apply a cohesive visual theme across the entire site: use a deep navy and vibrant orange/amber color palette, modern sans-serif typography, card shadows, gradient accents, and smooth hover animations. The design should feel like a premium edtech platform.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Consistent color palette (deep navy + orange/amber) applied site-wide",
+        "Cards have drop shadows and smooth hover scale/shadow transitions",
+        "Typography is clean and readable with clear hierarchy"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add a Footer section with the site name, short tagline, and placeholder links for About, Contact, and Privacy Policy.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Footer is displayed at the bottom of the page",
+        "Footer contains site name, tagline, and navigation links"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Use the generated hero background image (hero-bg.dim_1440x600.png) and logo (pw-faculty-logo.dim_200x60.png) as static assets served from frontend/public/assets/generated and render them in the Hero section and navigation bar respectively.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section renders hero-bg.dim_1440x600.png as its background",
+        "Navigation bar renders pw-faculty-logo.dim_200x60.png as the site logo"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in a single Motoko actor file (backend/main.mo)",
+    "Do not edit files under frontend/src/hooks/ or frontend/src/components/ui",
+    "Generated images must be served from frontend/public/assets/generated"
+  ],
+  "nonGoals": [
+    "Real payment gateway integration",
+    "User authentication via Internet Identity",
+    "Real-time notifications or chat",
+    "External API integrations"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Wide cinematic hero banner with abstract flowing light streaks in deep navy blue and vibrant orange tones, educational and energetic atmosphere (hero-bg.dim_1440x600.png)",
+      "Horizontal wordmark logo with bold stylized text and a small graduation cap icon in orange and white on transparent background (pw-faculty-logo.dim_200x60.png)"
+    ],
+    "edits": []
+  }
+}
